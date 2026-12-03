@@ -1,0 +1,6 @@
+{
+  "name": "Kim – Kiều Gặp Gỡ | Truyện Tranh Tương Tác",
+  "description": "Cuốn truyện tranh điện tử tương tác lật trang Kim – Kiều gặp gỡ với người bà đồng hành và các điểm khám phá.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f3ece0;
+    color: #3a2016;
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Book perspective utilities for 3D two-way page turning */
+.book-stage {
+  perspective: 2400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Subtle warm reading table texture */
+.reading-table-bg {
+  background-color: #f2eadc;
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(255, 251, 244, 0.85) 0%, rgba(242, 234, 220, 0) 55%),
+    radial-gradient(circle at 82% 85%, rgba(218, 200, 174, 0.35) 0%, rgba(242, 234, 220, 0) 50%);
+}
+
+/* Gentle beacon animation for embedded PDF interactive hotspots */
+@keyframes hotspot-breath {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(168, 114, 48, 0.42), 0 4px 14px rgba(78, 38, 27, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(168, 114, 48, 0.06), 0 6px 18px rgba(78, 38, 27, 0.24);
+  }
+}
+
+.hotspot-invite {
+  animation: hotspot-breath 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-invite {
+    animation: none;
+  }
+}
